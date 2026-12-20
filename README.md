@@ -1,37 +1,81 @@
+
 # SatelliteCNN-Benchmark
 
-Reproducible benchmark of convolutional neural network architectures for four-class satellite image classification. The study compares six custom CNN configurations, three standard architectures and a separate MobileNetV2 batch-normalization diagnostic, using five fixed training seeds per configuration (50 completed runs).
+A comparative evaluation of convolutional neural network architectures for four-class satellite image classification. The study investigates six custom CNN architectures, three standard deep learning architectures, and an additional batch normalization configuration of MobileNetV2.
 
-## Repository contents
+The experimental framework examines classification performance, architectural design, training stability, and computational efficiency across five independent training seeds, comprising 50 experimental runs.
 
-| Path | Description |
+## Repository Structure
+
+| Directory / File | Description |
 | --- | --- |
-| [notebooks/Satellite_Electronics_Final_Kaggle.ipynb](notebooks/Satellite_Electronics_Final_Kaggle.ipynb) | Complete experimental pipeline, model definitions and evaluation protocol |
-| [results/benchmark_summary.csv](results/benchmark_summary.csv) | Verified performance and computational-efficiency summary across seeds |
-| [results/satellite_electronics_results.zip](results/satellite_electronics_results.zip) | Original, complete experimental outputs |
-| [requirements.txt](requirements.txt) | Recorded Python package versions |
+| `notebooks/` | Complete experimental pipeline and model implementations |
+| `results/` | Experimental outputs and aggregated performance metrics |
+| `requirements.txt` | Software dependencies and package versions |
+
+## Evaluated Architectures
+
+### Custom CNN Architectures
+
+- PlainCNN
+- GAP-CNN
+- ResidualCNN
+- ResidualGAP-CNN
+- SingleScaleCNN
+- MultiScaleCNN
+
+### Comparative Architectures
+
+- MobileNetV2
+- ResNet50
+- EfficientNetB0
+- MobileNetV2-BN0.90 (batch normalization diagnostic)
 
 ## Dataset
 
-Use the [Satellite Image Classification dataset on Kaggle](https://www.kaggle.com/datasets/mahmoudreda55/satellite-image-classification), containing Cloudy, Desert, Green Area and Water images. The dataset itself is not redistributed here; obtain it from the source under its applicable terms.
+The experiments utilize the [Satellite Image Classification dataset](https://www.kaggle.com/datasets/mahmoudreda55/satellite-image-classification), comprising 5,631 images distributed across four categories:
 
-The experiment retained 5,631 images, partitioned into 3,941 training, 845 validation and 845 test images using visual groups. The exact split manifest and grouping audit are included in the results archive. The visual grouping heuristic does not establish geographic or scene independence, and the source dataset was previously inspected; the test evaluation is therefore exploratory.
+- Cloudy
+- Desert
+- Green Area
+- Water
 
-## Reproduce the experiments
+The dataset was partitioned into training (3,941 images), validation (845 images), and test (845 images) subsets using visual similarity grouping to reduce the risk of data leakage.
 
-1. Import the notebook into Kaggle and attach the dataset linked above.
-2. Enable a GPU accelerator and run all notebook cells in a saved version (Save Version → Save & Run All).
-3. Download `satellite_electronics_results.zip` from the saved version's output. Check that `run_status.json` reports 50 successful training runs, 50 test runs and 50 benchmarks.
-4. Compare the new split manifest hash with the recorded value in `protocol.json` and inspect the per-seed and aggregate results.
+## Experimental Evaluation
 
-The original run used Python 3.13.16 and TensorFlow 2.21.0 with two Tesla T4 GPUs visible to the runtime; no explicit distributed training strategy was used. The recorded package versions are listed in `requirements.txt` for reference. Kaggle supplies the GPU runtime and IPython environment. Local execution would require adapting the notebook's Kaggle paths and configuring a compatible GPU environment. Exact numerical reproduction and timing are not guaranteed across hardware and software versions.
+The evaluation framework incorporates:
 
-## Results and interpretation
+- Accuracy, macro-precision, macro-recall, and macro-F1
+- Matthews correlation coefficient (MCC)
+- Macro-averaged ROC-AUC
+- Brier score and expected calibration error (ECE)
+- Per-class performance and confusion matrices
+- Architectural ablation analysis
+- Paired group-bootstrap confidence intervals
+- Model parameters, MACs, and estimated FLOPs
+- Training time, inference latency, and throughput
+- Performance–efficiency Pareto analysis
 
-The included results archive contains the split manifest, protocol, environment, training histories, validation/test predictions, classification metrics, paired visual-group bootstrap contrasts, confusion matrices, complexity and inference measurements, and plots. Model checkpoints are generated by the notebook but are not included in this archive.
+Results are reported across five training seeds using means and sample standard deviations.
 
-The summary CSV reports mean and sample standard deviation over five seeds. `pct` denotes percentages and `pp` percentage points; MCC and Brier scores are unitless. GFLOPs are estimated as twice the convolutional and dense MAC count, excluding other operations. Latency and throughput are specific to the recorded GPU runtime. The adjusted-BN MobileNetV2 configuration is reported separately as a diagnostic rather than an additional independently selected standard architecture.
+## Reproducibility
 
-The original outputs archive is preserved byte for byte. SHA-256:
+The provided Jupyter notebook contains the complete experimental pipeline, including data preprocessing, dataset partitioning, model implementation, training, performance evaluation, and computational efficiency analysis.
 
-`729c8e1547a93562cda49001db304d6d873685f96655f8f36995151c4acc66c1`
+The experiments were implemented using Python 3.13.16 and TensorFlow 2.21.0 in a GPU-enabled Kaggle environment with Tesla T4 hardware.
+
+The software dependencies are specified in `requirements.txt`. The notebook uses Kaggle-specific filesystem paths, which should be adapted when executing in alternative environments.
+
+## Experimental Results
+
+The `results/` directory contains:
+
+- `benchmark_summary.csv`: Aggregated classification and computational efficiency metrics.
+- `satellite_electronics_results.zip`: Detailed experimental outputs, including individual training runs, predictions, learning curves, dataset partitions, statistical analyses, and computational benchmarks.
+
+The evaluation is exploratory. Visual similarity grouping reduces potential duplicate-related leakage but does not establish geographic independence between dataset partitions.
+
+## Data Availability
+
+The dataset is publicly available through Kaggle. All experimental code and numerical results supporting the study are provided in this repository.
