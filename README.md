@@ -2,7 +2,7 @@
 
 Research repository accompanying the manuscript **An Experimental Analysis of CNN Architectures for Satellite Image Classification**, prepared for submission to *Electronics* (MDPI).
 
-**Authors:** Athanasios Kanavos and Theofanis Aravanis
+**Authors:** Athanasios Kanavos, Konstantinos Ioannou and Theofanis Aravanis
 
 Cybersecurity, Hardware, AI and Networks Lab (CHAIN Lab), Department of Digital Systems, University of the Peloponnese, Sparta, Greece.
 
