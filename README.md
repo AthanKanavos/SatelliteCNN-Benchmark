@@ -1,6 +1,6 @@
 # SatelliteCNN-Benchmark
 
-Research repository accompanying the manuscript **An Experimental Analysis of CNN Architectures for Satellite Image Classification**, prepared for submission to *Electronics* (MDPI).
+Research repository accompanying the manuscript **Architectural Design and Performance Trade-Offs in CNN-Based Satellite Image Classification**, prepared for submission to *Electronics* (MDPI).
 
 **Authors:** Athanasios Kanavos, Konstantinos Ioannou and Theofanis Aravanis
 
